@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, interactive-widget=resizes-content" />
+  <title>Lucky 幸运机</title>
+  <link rel="icon" type="image/png" href="image/icon-192x192.png" />
+  <link rel="apple-touch-icon" href="image/icon-192x192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- DNS Prefetch & Preconnect for faster resource loading -->
+  <link rel="dns-prefetch" href="//fonts.loli.net" />
+  <link rel="preconnect" href="//fonts.loli.net" crossorigin="anonymous" />
+
+  <!-- Preload critical assets -->
+  <link rel="modulepreload" href="data:application/octet-stream;base64,DQppbXBvcnQgUmVhY3QgZnJvbSAncmVhY3QnOw0KaW1wb3J0IFJlYWN0RE9NIGZyb20gJ3JlYWN0LWRvbS9jbGllbnQnOw0KaW1wb3J0IEFwcCBmcm9tICcuL0FwcCc7DQppbXBvcnQgeyBBdWRpb1Byb3ZpZGVyIH0gZnJvbSAnLi9jb250ZXh0cy9BdWRpb0NvbnRleHQnOw0KDQpjb25zdCBpbnN0YWxsQ29uc29sZUhlYXRHdWFyZCA9ICgpID0+IHsNCiAgaWYgKGltcG9ydC5tZXRhLmVudi5ERVYgfHwgdHlwZW9mIHdpbmRvdyA9PT0gJ3VuZGVmaW5lZCcpIHJldHVybjsNCg0KICBjb25zdCBvcmlnaW5hbExvZyA9IGNvbnNvbGUubG9nLmJpbmQoY29uc29sZSk7DQogIGNvbnN0IG9yaWdpbmFsSW5mbyA9IGNvbnNvbGUuaW5mby5iaW5kKGNvbnNvbGUpOw0KICBjb25zdCBvcmlnaW5hbERlYnVnID0gY29uc29sZS5kZWJ1Zy5iaW5kKGNvbnNvbGUpOw0KICBjb25zdCBpc1ZlcmJvc2VFbmFibGVkID0gKCkgPT4gew0KICAgIHRyeSB7DQogICAgICByZXR1cm4gd2luZG93LmxvY2FsU3RvcmFnZT8uZ2V0SXRlbSgnbm9pcm9zX3ZlcmJvc2VfY29uc29sZScpID09PSAnMSc7DQogICAgfSBjYXRjaCB7DQogICAgICByZXR1cm4gZmFsc2U7DQogICAgfQ0KICB9Ow0KDQogIGNvbnNvbGUubG9nID0gKC4uLmFyZ3M6IGFueVtdKSA9PiB7DQogICAgaWYgKGlzVmVyYm9zZUVuYWJsZWQoKSkgb3JpZ2luYWxMb2coLi4uYXJncyk7DQogIH07DQogIGNvbnNvbGUuaW5mbyA9ICguLi5hcmdzOiBhbnlbXSkgPT4gew0KICAgIGlmIChpc1ZlcmJvc2VFbmFibGVkKCkpIG9yaWdpbmFsSW5mbyguLi5hcmdzKTsNCiAgfTsNCiAgY29uc29sZS5kZWJ1ZyA9ICguLi5hcmdzOiBhbnlbXSkgPT4gew0KICAgIGlmIChpc1ZlcmJvc2VFbmFibGVkKCkpIG9yaWdpbmFsRGVidWcoLi4uYXJncyk7DQogIH07DQoNCiAgKHdpbmRvdyBhcyBhbnkpLmVuYWJsZU5vaXJvc1ZlcmJvc2VDb25zb2xlID0gKCkgPT4gew0KICAgIHRyeSB7IHdpbmRvdy5sb2NhbFN0b3JhZ2U/LnNldEl0ZW0oJ25vaXJvc192ZXJib3NlX2NvbnNvbGUnLCAnMScpOyB9IGNhdGNoIHt9DQogIH07DQogICh3aW5kb3cgYXMgYW55KS5kaXNhYmxlTm9pcm9zVmVyYm9zZUNvbnNvbGUgPSAoKSA9PiB7DQogICAgdHJ5IHsgd2luZG93LmxvY2FsU3RvcmFnZT8ucmVtb3ZlSXRlbSgnbm9pcm9zX3ZlcmJvc2VfY29uc29sZScpOyB9IGNhdGNoIHt9DQogIH07DQp9Ow0KDQppbnN0YWxsQ29uc29sZUhlYXRHdWFyZCgpOw0KDQpjb25zdCBpbnN0YWxsT2JqZWN0VXJsVHJhY2tlciA9ICgpID0+IHsNCiAgaWYgKHR5cGVvZiB3aW5kb3cgPT09ICd1bmRlZmluZWQnIHx8IHR5cGVvZiBVUkwgPT09ICd1bmRlZmluZWQnKSByZXR1cm47DQogIGNvbnN0IG9yaWdpbmFsQ3JlYXRlID0gVVJMLmNyZWF0ZU9iamVjdFVSTD8uYmluZChVUkwpOw0KICBjb25zdCBvcmlnaW5hbFJldm9rZSA9IFVSTC5yZXZva2VPYmplY3RVUkw/LmJpbmQoVVJMKTsNCiAgaWYgKCFvcmlnaW5hbENyZWF0ZSB8fCAhb3JpZ2luYWxSZXZva2UgfHwgKHdpbmRvdyBhcyBhbnkpLl9fbm9pcm9zT2JqZWN0VXJsVHJhY2tlckluc3RhbGxlZCkgcmV0dXJuOw0KDQogIGNvbnN0IGFjdGl2ZVVybHMgPSBuZXcgU2V0PHN0cmluZz4oKTsNCiAgVVJMLmNyZWF0ZU9iamVjdFVSTCA9ICgodmFsdWU6IEJsb2IgfCBNZWRpYVNvdXJjZSkgPT4gew0KICAgIGNvbnN0IHVybCA9IG9yaWdpbmFsQ3JlYXRlKHZhbHVlKTsNCiAgICBhY3RpdmVVcmxzLmFkZCh1cmwpOw0KICAgIHJldHVybiB1cmw7DQogIH0pIGFzIHR5cGVvZiBVUkwuY3JlYXRlT2JqZWN0VVJMOw0KICBVUkwucmV2b2tlT2JqZWN0VVJMID0gKCh1cmw6IHN0cmluZykgPT4gew0KICAgIGFjdGl2ZVVybHMuZGVsZXRlKHVybCk7DQogICAgb3JpZ2luYWxSZXZva2UodXJsKTsNCiAgfSkgYXMgdHlwZW9mIFVSTC5yZXZva2VPYmplY3RVUkw7DQoNCiAgKHdpbmRvdyBhcyBhbnkpLl9fbm9pcm9zT2JqZWN0VXJsVHJhY2tlckluc3RhbGxlZCA9IHRydWU7DQogICh3aW5kb3cgYXMgYW55KS5fX25vaXJvc09iamVjdFVybENvdW50ID0gKCkgPT4gYWN0aXZlVXJscy5zaXplOw0KICAod2luZG93IGFzIGFueSkuX19ub2lyb3NSZXZva2VPYmplY3RVcmxzID0gKCkgPT4gew0KICAgIGNvbnN0IGNvdW50ID0gYWN0aXZlVXJscy5zaXplOw0KICAgIEFycmF5LmZyb20oYWN0aXZlVXJscykuZm9yRWFjaCgodXJsKSA9PiB7DQogICAgICB0cnkgeyBvcmlnaW5hbFJldm9rZSh1cmwpOyB9IGNhdGNoIHt9DQogICAgfSk7DQogICAgYWN0aXZlVXJscy5jbGVhcigpOw0KICAgIHJldHVybiBjb3VudDsNCiAgfTsNCn07DQoNCmluc3RhbGxPYmplY3RVcmxUcmFja2VyKCk7DQoNCmNsYXNzIFJvb3RFcnJvckJvdW5kYXJ5IGV4dGVuZHMgUmVhY3QuQ29tcG9uZW50PA0KICB7IGNoaWxkcmVuOiBSZWFjdC5SZWFjdE5vZGUgfSwNCiAgeyBlcnJvcjogRXJyb3IgfCBudWxsIH0NCj4gew0KICBzdGF0ZSA9IHsgZXJyb3I6IG51bGwgYXMgRXJyb3IgfCBudWxsIH07DQoNCiAgc3RhdGljIGdldERlcml2ZWRTdGF0ZUZyb21FcnJvcihlcnJvcjogRXJyb3IpIHsNCiAgICByZXR1cm4geyBlcnJvciB9Ow0KICB9DQoNCiAgY29tcG9uZW50RGlkQ2F0Y2goZXJyb3I6IEVycm9yLCBpbmZvOiBSZWFjdC5FcnJvckluZm8pIHsNCiAgICB0cnkgew0KICAgICAgd2luZG93LmxvY2FsU3RvcmFnZT8uc2V0SXRlbSgnbGtwaG9uZV9sYXN0X2Jvb3RfZXJyb3JfdjEnLCBKU09OLnN0cmluZ2lmeSh7DQogICAgICAgIG1lc3NhZ2U6IGVycm9yPy5tZXNzYWdlIHx8IFN0cmluZyhlcnJvciksDQogICAgICAgIHN0YWNrOiBlcnJvcj8uc3RhY2sgfHwgJycsDQogICAgICAgIGNvbXBvbmVudFN0YWNrOiBpbmZvLmNvbXBvbmVudFN0YWNrIHx8ICcnLA0KICAgICAgICBhdDogRGF0ZS5ub3coKSwNCiAgICAgIH0pKTsNCiAgICB9IGNhdGNoIHt9DQogICAgY29uc29sZS5lcnJvcignW1Jvb3RdIFJlbmRlciBmYWlsZWQ6JywgZXJyb3IsIGluZm8pOw0KICB9DQoNCiAgcmVuZGVyKCkgew0KICAgIGlmICghdGhpcy5zdGF0ZS5lcnJvcikgcmV0dXJuIHRoaXMucHJvcHMuY2hpbGRyZW47DQogICAgcmV0dXJuICgNCiAgICAgIDxkaXYgc3R5bGU9e3sNCiAgICAgICAgbWluSGVpZ2h0OiAnMTAwdmgnLA0KICAgICAgICBkaXNwbGF5OiAnZmxleCcsDQogICAgICAgIGFsaWduSXRlbXM6ICdjZW50ZXInLA0KICAgICAgICBqdXN0aWZ5Q29udGVudDogJ2NlbnRlcicsDQogICAgICAgIHBhZGRpbmc6IDI0LA0KICAgICAgICBiYWNrZ3JvdW5kOiAnI2Y4ZmFmYycsDQogICAgICAgIGNvbG9yOiAnIzE4MTgxYicsDQogICAgICAgIGZvbnRGYW1pbHk6ICdzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgIlNlZ29lIFVJIiwgc2Fucy1zZXJpZicsDQogICAgICAgIHRleHRBbGlnbjogJ2NlbnRlcicsDQogICAgICB9fT4NCiAgICAgICAgPGRpdiBzdHlsZT17eyB3aWR0aDogJ21pbig0MjBweCwgMTAwJSknIH19Pg0KICAgICAgICAgIDxkaXYgc3R5bGU9e3sgZm9udFNpemU6IDIwLCBmb250V2VpZ2h0OiA4MDAsIG1hcmdpbkJvdHRvbTogMTIgfX0+6aG16Z2i5ZCv5Yqo5aSx6LSlPC9kaXY+DQogICAgICAgICAgPGRpdiBzdHlsZT17eyBmb250U2l6ZTogMTQsIGxpbmVIZWlnaHQ6IDEuNiwgY29sb3I6ICcjNTI1MjViJywgbWFyZ2luQm90dG9tOiAxOCB9fT4NCiAgICAgICAgICAgIHt0aGlzLnN0YXRlLmVycm9yLm1lc3NhZ2UgfHwgJ+a4suafk+mYtuauteWHuueOsOW8guW4uOOAgid9DQogICAgICAgICAgPC9kaXY+DQogICAgICAgICAgPGJ1dHRvbg0KICAgICAgICAgICAgdHlwZT0iYnV0dG9uIg0KICAgICAgICAgICAgb25DbGljaz17KCkgPT4gd2luZG93LmxvY2F0aW9uLnJlbG9hZCgpfQ0KICAgICAgICAgICAgc3R5bGU9e3sNCiAgICAgICAgICAgICAgd2lkdGg6ICcxMDAlJywNCiAgICAgICAgICAgICAgYm9yZGVyOiAwLA0KICAgICAgICAgICAgICBib3JkZXJSYWRpdXM6IDEyLA0KICAgICAgICAgICAgICBwYWRkaW5nOiAnMTJweCAxNnB4JywNCiAgICAgICAgICAgICAgYmFja2dyb3VuZDogJyMxODE4MWInLA0KICAgICAgICAgICAgICBjb2xvcjogJyNmZmYnLA0KICAgICAgICAgICAgICBmb250V2VpZ2h0OiA4MDAsDQogICAgICAgICAgICAgIGZvbnRTaXplOiAxNSwNCiAgICAgICAgICAgIH19DQogICAgICAgICAgPg0KICAgICAgICAgICAg6YeN5paw5Yqg6L29DQogICAgICAgICAgPC9idXR0b24+DQogICAgICAgIDwvZGl2Pg0KICAgICAgPC9kaXY+DQogICAgKTsNCiAgfQ0KfQ0KDQovLyBbQVBLL2lPUyBXZUNoYXQgRklYXSBEbyBub3QgcmVnaXN0ZXIgU2VydmljZSBXb3JrZXIuDQovLyBUaGUgYXBwIGRvZXMgbm90IHJlbHkgb24gb2ZmbGluZSBQV0EgY2FjaGluZywgYW5kIFNXIHVwZGF0ZXMgY2FuIHRyaWdnZXINCi8vIHJlbG9hZC9yZXBsYWNlIGxvb3BzIGluIGVtYmVkZGVkIGJyb3dzZXJzIHN1Y2ggYXMgaU9TIFdlQ2hhdC4NCmNvbnN0IGlzTmF0aXZlID0gKHdpbmRvdyBhcyBhbnkpLkNhcGFjaXRvciAmJiAod2luZG93IGFzIGFueSkuQ2FwYWNpdG9yLnBsYXRmb3JtICE9PSAnd2ViJzsNCg0KaWYgKCdzZXJ2aWNlV29ya2VyJyBpbiBuYXZpZ2F0b3IgJiYgIWlzTmF0aXZlKSB7DQogIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJywgKCkgPT4gew0KICAgIGNvbnN0IHJlc2V0U2VydmljZVdvcmtlckNhY2hlID0gYXN5bmMgKCkgPT4gew0KICAgICAgdHJ5IHsNCiAgICAgICAgY29uc3QgcmVnaXN0cmF0aW9ucyA9IGF3YWl0IG5hdmlnYXRvci5zZXJ2aWNlV29ya2VyLmdldFJlZ2lzdHJhdGlvbnMoKTsNCiAgICAgICAgYXdhaXQgUHJvbWlzZS5hbGwocmVnaXN0cmF0aW9ucy5tYXAoKHJlZ2lzdHJhdGlvbikgPT4gcmVnaXN0cmF0aW9uLnVucmVnaXN0ZXIoKSkpOw0KICAgICAgfSBjYXRjaCAoZXJyb3IpIHsNCiAgICAgICAgY29uc29sZS53YXJuKCdbUFdBXSBGYWlsZWQgdG8gdW5yZWdpc3RlciBzZXJ2aWNlIHdvcmtlcnM6JywgZXJyb3IpOw0KICAgICAgfQ0KDQogICAgICBpZiAoJ2NhY2hlcycgaW4gd2luZG93KSB7DQogICAgICAgIHRyeSB7DQogICAgICAgICAgY29uc3Qga2V5cyA9IGF3YWl0IGNhY2hlcy5rZXlzKCk7DQogICAgICAgICAgYXdhaXQgUHJvbWlzZS5hbGwoa2V5cy5tYXAoKGtleSkgPT4gY2FjaGVzLmRlbGV0ZShrZXkpKSk7DQogICAgICAgIH0gY2F0Y2ggKGVycm9yKSB7DQogICAgICAgICAgY29uc29sZS53YXJuKCdbUFdBXSBGYWlsZWQgdG8gY2xlYXIgY2FjaGUgc3RvcmFnZTonLCBlcnJvcik7DQogICAgICAgIH0NCiAgICAgIH0NCiAgICB9Ow0KDQogICAgdm9pZCByZXNldFNlcnZpY2VXb3JrZXJDYWNoZSgpOw0KICB9KTsNCn0NCg0KY29uc3Qgcm9vdEVsZW1lbnQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncm9vdCcpOw0KaWYgKCFyb290RWxlbWVudCkgew0KICB0aHJvdyBuZXcgRXJyb3IoIkNvdWxkIG5vdCBmaW5kIHJvb3QgZWxlbWVudCB0byBtb3VudCB0byIpOw0KfQ0KDQpjb25zdCByb290ID0gUmVhY3RET00uY3JlYXRlUm9vdChyb290RWxlbWVudCk7DQpyb290LnJlbmRlcigNCiAgPFJlYWN0LlN0cmljdE1vZGU+DQogICAgPFJvb3RFcnJvckJvdW5kYXJ5Pg0KICAgICAgPEF1ZGlvUHJvdmlkZXI+DQogICAgICAgIDxBcHAgLz4NCiAgICAgIDwvQXVkaW9Qcm92aWRlcj4NCiAgICA8L1Jvb3RFcnJvckJvdW5kYXJ5Pg0KICA8L1JlYWN0LlN0cmljdE1vZGU+DQopOw0K" />
+
+  <!-- Resource Hints for low-end devices -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lucky 幸运机" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="Lucky 幸运机" />
+  <meta http-equiv="X-DNS-Prefetch-Control" content="on" />
+  <meta http-equiv="Cache-Control" content="no-cache" />
+
+  <!-- Performance optimization hints -->
+  <link rel="prefetch" href="./image/icon-192x192.png" as="image" />
+
+  <!-- 强制锁定移动端浏览器的竖屏显示 -->
+  <meta name="screen-orientation" content="portrait" />
+  <meta name="x5-orientation" content="portrait" />
+  <meta name="browsermode" content="application" />
+  <meta name="x5-page-mode" content="app" />
+  <meta name="referrer" content="no-referrer" />
+  <link
+    href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap"
+    rel="stylesheet" crossorigin="anonymous" />
+  <style>
+    /* Critical CSS - Load first to prevent FOUC */
+    :root {
+      --launch-surface: #fbfaf7;
+      --launch-background:
+        radial-gradient(circle at 72% 28%, rgba(120, 143, 120, 0.08), transparent 32%),
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.86), transparent 30%),
+        linear-gradient(135deg, #fbfaf7 0%, #f3f5f2 58%, #fbfaf7 100%);
+    }
+
+    html,
+    body {
+      background-color: #fbfaf7;
+      background-image: radial-gradient(circle at 72% 28%, rgba(120, 143, 120, 0.08), transparent 32%),
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.86), transparent 30%),
+        linear-gradient(135deg, #fbfaf7 0%, #f3f5f2 58%, #fbfaf7 100%);
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #root {
+      width: 100%;
+      height: 100%;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Cinematic launch loading layer for APK/PWA first paint */
+    .app-loading {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 72% 28%, rgba(120, 143, 120, 0.08), transparent 32%),
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.86), transparent 30%),
+        linear-gradient(135deg, #fbfaf7 0%, #f3f5f2 58%, #fbfaf7 100%);
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
+      -webkit-box-pack: center;
+          -ms-flex-pack: center;
+              justify-content: center;
+      z-index: 99999;
+      color: #26302b;
+      font-family: "Noto Serif SC", "Songti SC", STSong, Georgia, serif;
+      -webkit-transition: opacity 0.5s ease, -webkit-transform 0.5s ease, -webkit-filter 0.5s ease;
+      transition: opacity 0.5s ease, -webkit-transform 0.5s ease, -webkit-filter 0.5s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease, -webkit-transform 0.5s ease, -webkit-filter 0.5s ease;
+      -ms-touch-action: none;
+          touch-action: none;
+    }
+
+    .app-loading::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .app-loading::after {
+      content: "";
+      position: absolute;
+      left: -18%;
+      right: -18%;
+      top: 18%;
+      z-index: 0;
+      height: 64%;
+      background:
+        linear-gradient(105deg, transparent 8%, rgba(255, 255, 255, 0.34) 28%, transparent 48%),
+        linear-gradient(82deg, transparent 16%, rgba(118, 141, 120, 0.08) 44%, transparent 72%);
+      -webkit-filter: blur(22px);
+              filter: blur(22px);
+      opacity: 0.72;
+      -webkit-transform: rotate(-4deg);
+              transform: rotate(-4deg);
+      -webkit-animation: loading-mist-drift 9s ease-in-out infinite;
+              animation: loading-mist-drift 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .loading-fog {
+      --mist-start: translate(-18%, 12%) rotate(-8deg) scale(1);
+      --mist-end: translate(-10%, 5%) rotate(-3deg) scale(1.08);
+      position: absolute;
+      top: auto;
+      right: auto;
+      bottom: 0;
+      left: 0;
+      width: 78vw;
+      height: 38vh;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      -webkit-filter: blur(34px);
+              filter: blur(34px);
+      opacity: 0.58;
+      -webkit-transform: var(--mist-start);
+              transform: var(--mist-start);
+      -webkit-animation: loading-cloud-drift 12s ease-in-out infinite;
+              animation: loading-cloud-drift 12s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .loading-fog--right {
+      --mist-start: translate(12%, -4%) rotate(12deg) scale(1);
+      --mist-end: translate(4%, 4%) rotate(7deg) scale(1.08);
+      top: 10%;
+      right: -18%;
+      bottom: auto;
+      left: auto;
+      width: 72vw;
+      height: 42vh;
+      background: rgba(218, 228, 218, 0.36);
+      -webkit-transform: var(--mist-start);
+              transform: var(--mist-start);
+      -webkit-animation-delay: -4s;
+              animation-delay: -4s;
+    }
+
+    .loading-fog--center {
+      --mist-start: translateY(0) rotate(3deg) scale(1);
+      --mist-end: translateY(-7%) rotate(-2deg) scale(1.06);
+      top: 33%;
+      right: 8%;
+      bottom: auto;
+      left: 8%;
+      width: auto;
+      height: 24vh;
+      background: rgba(255, 255, 255, 0.24);
+      -webkit-filter: blur(26px);
+              filter: blur(26px);
+      -webkit-transform: var(--mist-start);
+              transform: var(--mist-start);
+      -webkit-animation-delay: -7s;
+              animation-delay: -7s;
+    }
+
+    .app-loading.is-hiding {
+      opacity: 0;
+      -webkit-transform: scale(1.015);
+              transform: scale(1.015);
+      -webkit-filter: blur(8px);
+              filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .app-loading-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100%;
+      padding: 0 22px;
+      -webkit-box-sizing: border-box;
+              box-sizing: border-box;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+          -ms-flex-direction: column;
+              flex-direction: column;
+      -webkit-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
+      -webkit-box-pack: center;
+          -ms-flex-pack: center;
+              justify-content: center;
+      gap: max(12px, min(2.6vh, 20px));
+      -webkit-animation: loading-opening-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+              animation: loading-opening-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .app-loading-shell::before {
+      content: none;
+    }
+
+    .app-loading-shell::after {
+      content: none;
+    }
+
+    .geometry-stage {
+      position: relative;
+      z-index: 1;
+      width: min(84vw, 430px);
+      height: min(84vw, 400px);
+      max-height: 48vh;
+      margin-top: -7vh;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
+      -webkit-box-pack: center;
+          -ms-flex-pack: center;
+              justify-content: center;
+      overflow: visible;
+    }
+
+    .geometry-stage::after {
+      content: "";
+      position: absolute;
+      left: 19%;
+      right: 19%;
+      bottom: 18%;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(38, 48, 43, 0.1);
+      -webkit-filter: blur(16px);
+              filter: blur(16px);
+      -webkit-transform: translateZ(0);
+              transform: translateZ(0);
+      pointer-events: none;
+    }
+
+    .particle-spark {
+      position: absolute;
+      z-index: 3;
+      width: 5px;
+      height: 5px;
+      left: 50%;
+      top: 50%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.82),
+        0 0 22px rgba(119, 149, 123, 0.38);
+              box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.82),
+        0 0 22px rgba(119, 149, 123, 0.38);
+      opacity: 0;
+      -webkit-transform: translate3d(-50%, -50%, 0) scale(0.6);
+              transform: translate3d(-50%, -50%, 0) scale(0.6);
+      -webkit-animation: loading-spark-drift 6.2s ease-in-out infinite;
+              animation: loading-spark-drift 6.2s ease-in-out infinite;
+      -webkit-animation-delay: 0s;
+              animation-delay: 0s;
+      pointer-events: none;
+    }
+
+    .app-loading-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 2;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
+      -webkit-box-pack: center;
+          -ms-flex-pack: center;
+              justify-content: center;
+      gap: 0;
+      -webkit-transform: translate(-50%, -50%);
+              transform: translate(-50%, -50%);
+      color: rgba(47, 56, 51, 0.86);
+      font-family: Didot, "Bodoni 72", "Times New Roman", "Noto Serif SC", serif;
+      font-size: max(18px, min(5.2vw, 30px));
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82), 0 12px 24px rgba(52, 66, 58, 0.1);
+    }
+
+    .app-loading-logo span {
+      display: inline-block;
+      opacity: 0;
+      -webkit-transform: translateY(5px);
+              transform: translateY(5px);
+      -webkit-animation: loading-logo-letter 2.65s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+              animation: loading-logo-letter 2.65s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+    }
+
+    .app-loading-logo span:last-child {
+      letter-spacing: 0;
+    }
+
+    .app-loading-logo span:nth-child(1) {
+      -webkit-animation-delay: 0.1s;
+              animation-delay: 0.1s;
+    }
+
+    .app-loading-logo span:nth-child(2) {
+      -webkit-animation-delay: 0.22s;
+              animation-delay: 0.22s;
+    }
+
+    .app-loading-logo span:nth-child(3) {
+      -webkit-animation-delay: 0.34s;
+              animation-delay: 0.34s;
+    }
+
+    .app-loading-logo span:nth-child(4) {
+      -webkit-animation-delay: 0.46s;
+              animation-delay: 0.46s;
+    }
+
+    .app-loading-logo span:nth-child(5) {
+      -webkit-animation-delay: 0.58s;
+              animation-delay: 0.58s;
+    }
+
+    .typography-group {
+      position: relative;
+      z-index: 1;
+      width: min(82vw, 370px);
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+          -ms-flex-direction: column;
+              flex-direction: column;
+      -webkit-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
+      gap: 7px;
+      margin-top: -3vh;
+      text-align: center;
+    }
+
+    .app-loading-copy {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: rgba(47, 56, 51, 0.7);
+      font-family: "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+      font-size: max(15px, min(3.7vw, 18px));
+      font-weight: 300;
+      line-height: 1.65;
+      letter-spacing: 0.14em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.58);
+      opacity: 0;
+      -webkit-transform: translateY(10px);
+              transform: translateY(10px);
+      -webkit-animation: loading-copy-in 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.3s;
+              animation: loading-copy-in 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.3s;
+    }
+
+    .app-loading-subcopy {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: rgba(122, 133, 127, 0.78);
+      font-family: "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+      font-size: max(12px, min(3.2vw, 14px));
+      font-weight: 300;
+      line-height: 1.7;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      -webkit-transform: translateY(8px);
+              transform: translateY(8px);
+      -webkit-animation: loading-copy-in 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.75s;
+              animation: loading-copy-in 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.75s;
+    }
+
+    .app-loading-enter {
+      position: relative;
+      z-index: 1;
+      min-width: 132px;
+      height: 42px;
+      margin-top: 2px;
+      padding: 0 22px;
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      color: rgba(47, 56, 51, 0.74);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      -webkit-box-shadow:
+        0 10px 24px rgba(88, 91, 84, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.74);
+              box-shadow:
+        0 10px 24px rgba(88, 91, 84, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.74);
+      opacity: 0;
+      -webkit-transform: translateY(8px);
+              transform: translateY(8px);
+      pointer-events: none;
+      -webkit-transition: opacity 0.28s ease, background 0.28s ease, -webkit-transform 0.28s ease;
+      transition: opacity 0.28s ease, background 0.28s ease, -webkit-transform 0.28s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease, background 0.28s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease, background 0.28s ease, -webkit-transform 0.28s ease;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .app-loading.is-ready .app-loading-enter {
+      opacity: 1;
+      -webkit-transform: translateY(0);
+              transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .app-loading-enter:active {
+      -webkit-transform: translateY(1px) scale(0.98);
+              transform: translateY(1px) scale(0.98);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    @-webkit-keyframes loading-opening-rise {
+      0% {
+        opacity: 0;
+        -webkit-transform: translateY(18px) scale(0.97);
+                transform: translateY(18px) scale(0.97);
+        -webkit-filter: blur(8px);
+                filter: blur(8px);
+      }
+
+      100% {
+        opacity: 1;
+        -webkit-transform: translateY(0) scale(1);
+                transform: translateY(0) scale(1);
+        -webkit-filter: blur(0);
+                filter: blur(0);
+      }
+    }
+
+    @keyframes loading-opening-rise {
+      0% {
+        opacity: 0;
+        -webkit-transform: translateY(18px) scale(0.97);
+                transform: translateY(18px) scale(0.97);
+        -webkit-filter: blur(8px);
+                filter: blur(8px);
+      }
+
+      100% {
+        opacity: 1;
+        -webkit-transform: translateY(0) scale(1);
+                transform: translateY(0) scale(1);
+        -webkit-filter: blur(0);
+                filter: blur(0);
+      }
+    }
+
+    @-webkit-keyframes loading-mist-drift {
+      0%,
+      100% {
+        -webkit-transform: translateX(-2%) rotate(-4deg);
+                transform: translateX(-2%) rotate(-4deg);
+        opacity: 0.54;
+      }
+
+      50% {
+        -webkit-transform: translateX(3%) rotate(-2deg);
+                transform: translateX(3%) rotate(-2deg);
+        opacity: 0.82;
+      }
+    }
+
+    @keyframes loading-mist-drift {
+      0%,
+      100% {
+        -webkit-transform: translateX(-2%) rotate(-4deg);
+                transform: translateX(-2%) rotate(-4deg);
+        opacity: 0.54;
+      }
+
+      50% {
+        -webkit-transform: translateX(3%) rotate(-2deg);
+                transform: translateX(3%) rotate(-2deg);
+        opacity: 0.82;
+      }
+    }
+
+    @-webkit-keyframes loading-cloud-drift {
+      0%,
+      100% {
+        -webkit-transform: var(--mist-start);
+                transform: var(--mist-start);
+      }
+
+      50% {
+        -webkit-transform: var(--mist-end);
+                transform: var(--mist-end);
+      }
+    }
+
+    @keyframes loading-cloud-drift {
+      0%,
+      100% {
+        -webkit-transform: var(--mist-start);
+                transform: var(--mist-start);
+      }
+
+      50% {
+        -webkit-transform: var(--mist-end);
+                transform: var(--mist-end);
+      }
+    }
+
+    @-webkit-keyframes loading-spark-drift {
+      0%,
+      100% {
+        opacity: 0;
+        -webkit-transform: translate3d(-50%, -50%, 0) scale(0.55);
+                transform: translate3d(-50%, -50%, 0) scale(0.55);
+      }
+
+      18% {
+        opacity: 0.9;
+      }
+
+      52% {
+        opacity: 0.55;
+        -webkit-transform: translate3d(calc(-50% + 12px), calc(-50% + -18px), 0) scale(1);
+                transform: translate3d(calc(-50% + 12px), calc(-50% + -18px), 0) scale(1);
+      }
+
+      78% {
+        opacity: 0.22;
+      }
+    }
+
+    @keyframes loading-spark-drift {
+      0%,
+      100% {
+        opacity: 0;
+        -webkit-transform: translate3d(-50%, -50%, 0) scale(0.55);
+                transform: translate3d(-50%, -50%, 0) scale(0.55);
+      }
+
+      18% {
+        opacity: 0.9;
+      }
+
+      52% {
+        opacity: 0.55;
+        -webkit-transform: translate3d(calc(-50% + 12px), calc(-50% + -18px), 0) scale(1);
+                transform: translate3d(calc(-50% + 12px), calc(-50% + -18px), 0) scale(1);
+      }
+
+      78% {
+        opacity: 0.22;
+      }
+    }
+
+    @-webkit-keyframes loading-logo-letter {
+      0% {
+        opacity: 0;
+        -webkit-transform: translateY(5px);
+                transform: translateY(5px);
+      }
+
+      20%,
+      78% {
+        opacity: 1;
+        -webkit-transform: translateY(0);
+                transform: translateY(0);
+      }
+
+      38% {
+        -webkit-transform: translateY(-4px);
+                transform: translateY(-4px);
+      }
+
+      100% {
+        opacity: 0;
+        -webkit-transform: translateY(3px);
+                transform: translateY(3px);
+      }
+    }
+
+    @keyframes loading-logo-letter {
+      0% {
+        opacity: 0;
+        -webkit-transform: translateY(5px);
+                transform: translateY(5px);
+      }
+
+      20%,
+      78% {
+        opacity: 1;
+        -webkit-transform: translateY(0);
+                transform: translateY(0);
+      }
+
+      38% {
+        -webkit-transform: translateY(-4px);
+                transform: translateY(-4px);
+      }
+
+      100% {
+        opacity: 0;
+        -webkit-transform: translateY(3px);
+                transform: translateY(3px);
+      }
+    }
+
+    @-webkit-keyframes loading-copy-in {
+      to {
+        opacity: 1;
+        -webkit-transform: translateY(0);
+                transform: translateY(0);
+      }
+    }
+
+    @keyframes loading-copy-in {
+      to {
+        opacity: 1;
+        -webkit-transform: translateY(0);
+                transform: translateY(0);
+      }
+    }
+
+    .low-performance-mode .app-loading::before,
+    .low-performance-mode .app-loading::after,
+    .low-performance-mode .loading-fog,
+    .low-performance-mode .particle-spark,
+    .low-performance-mode .app-loading-logo span {
+      -webkit-animation-duration: 3.6s;
+              animation-duration: 3.6s;
+    }
+
+    @media (max-width: 360px) {
+      .app-loading-shell {
+        width: min(88vw, 320px);
+        min-height: 100%;
+        padding: 22px 20px 24px;
+      }
+
+      .app-loading-copy {
+        letter-spacing: 0.1em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .app-loading::before,
+      .app-loading::after,
+      .loading-fog,
+      .app-loading-shell,
+      .particle-spark,
+      .app-loading-copy,
+      .app-loading-subcopy,
+      .app-loading-logo span {
+        -webkit-animation: none;
+                animation: none;
+      }
+
+      .app-loading-logo span {
+        opacity: 1;
+        -webkit-transform: none;
+                transform: none;
+      }
+
+      .app-loading-copy,
+      .app-loading-subcopy {
+        opacity: 1;
+        -webkit-transform: none;
+                transform: none;
+      }
+
+      .app-loading {
+        -webkit-transition: opacity 0.18s ease;
+        transition: opacity 0.18s ease;
+      }
+    }
+
+    .app-loading .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+  </style>
+  <script>
+    (function () {
+      try {
+        var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var memory = navigator.deviceMemory;
+        var cores = navigator.hardwareConcurrency;
+        var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var saveData = connection && connection.saveData === true;
+        var slowNetwork = connection && /^(slow-2g|2g|3g)$/i.test(connection.effectiveType || "");
+        if (prefersReducedMotion || (typeof memory === "number" && memory <= 3) || (typeof cores === "number" && cores <= 4) || saveData || slowNetwork) {
+          document.documentElement.classList.add("low-performance-mode");
+        }
+      } catch (e) {
+        // Ignore early capability checks.
+      }
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-BNYV6gZl.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-utils-BM4qA2Si.js">
+  <link rel="modulepreload" crossorigin href="./assets/vendor-lucide-CDGBbXi-.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-hf9RCXEv.css">
+<style>
+          /* 关键首屏样式，防止 FOUC */
+          html{background:#000}body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;-webkit-text-size-adjust:100%}#root{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+        </style>
+</head>
+
+<body>
+  <!-- Launch loading indicator shown before React is ready -->
+  <div id="app-loading" class="app-loading" role="status" aria-live="polite" aria-label="应用正在加载">
+    <div class="loading-fog" aria-hidden="true"></div>
+    <div class="loading-fog loading-fog--right" aria-hidden="true"></div>
+    <div class="loading-fog loading-fog--center" aria-hidden="true"></div>
+    <div class="app-loading-shell">
+      <div class="geometry-stage" aria-hidden="true">
+        <span class="particle-spark" style="--spark-x: 25%; --spark-y: 34%; --spark-size: 4px; --spark-dx: 18px; --spark-dy: -22px; --spark-delay: 0.8s;"></span>
+        <span class="particle-spark" style="--spark-x: 66%; --spark-y: 54%; --spark-size: 5px; --spark-dx: -16px; --spark-dy: 20px; --spark-delay: 1.35s; --spark-duration: 5.4s;"></span>
+        <span class="particle-spark" style="--spark-x: 78%; --spark-y: 39%; --spark-size: 3px; --spark-dx: -24px; --spark-dy: -12px; --spark-delay: 2.1s; --spark-duration: 4.6s;"></span>
+        <span class="particle-spark" style="--spark-x: 37%; --spark-y: 70%; --spark-size: 4px; --spark-dx: 22px; --spark-dy: 10px; --spark-delay: 2.7s; --spark-duration: 5.8s;"></span>
+        <div class="app-loading-logo">
+          <span>L</span>
+          <span>U</span>
+          <span>C</span>
+          <span>K</span>
+          <span>Y</span>
+        </div>
+      </div>
+      <div class="typography-group">
+        <p class="app-loading-copy">把今天交给好运</p>
+        <p class="app-loading-subcopy">雾散之前，先让幸运靠近。</p>
+      </div>
+      <button class="app-loading-enter" type="button">点击进入</button>
+      <span class="sr-only">加载完成后点击进入应用</span>
+    </div>
+  </div>
+
+  <div id="root"></div>
+  <script>
+    // React dispatches noiros-app-ready after data is loaded or the error screen can render.
+    (function () {
+      var hidden = false;
+      var previewLoading = /(?:[?&]loadingPreview=1(?:&|$))|(?:#.*loadingPreview=1)/.test(window.location.search + window.location.hash);
+      var previewReady = /(?:[?&]loadingPreview=ready(?:&|$))|(?:#.*loadingPreview=ready)/.test(window.location.search + window.location.hash);
+      var loadingEl = null;
+
+      function getLoadingEl() {
+        if (!loadingEl) {
+          loadingEl = document.getElementById('app-loading');
+        }
+        return loadingEl;
+      }
+
+      function markAppLoadingReady() {
+        if (previewLoading || hidden) return;
+        var el = getLoadingEl();
+        if (!el) return;
+        el.classList.add('is-ready');
+        var enterButton = el.querySelector('.app-loading-enter');
+        if (enterButton) {
+          enterButton.removeAttribute('disabled');
+        }
+      }
+
+      function hideAppLoading() {
+        if (hidden) return;
+        hidden = true;
+        var el = getLoadingEl();
+        if (!el) return;
+        el.classList.add('is-hiding');
+        setTimeout(function () {
+          if (el && el.parentNode) {
+            el.parentNode.removeChild(el);
+          }
+        }, 360);
+      }
+
+      function bindEnter() {
+        var el = getLoadingEl();
+        if (!el) return;
+        var enterButton = el.querySelector('.app-loading-enter');
+        if (enterButton) {
+          enterButton.setAttribute('disabled', 'disabled');
+        }
+        el.addEventListener('click', function () {
+          if (el.classList.contains('is-ready')) hideAppLoading();
+        });
+        window.addEventListener('keydown', function (event) {
+          if (!el.classList.contains('is-ready')) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            hideAppLoading();
+          }
+        });
+      }
+
+      window.noirosHideAppLoading = markAppLoadingReady;
+      window.addEventListener('noiros-app-ready', markAppLoadingReady);
+      window.addEventListener('load', function () {
+        setTimeout(markAppLoadingReady, 10000);
+      });
+      bindEnter();
+      if (previewReady) {
+        markAppLoadingReady();
+      } else {
+        setTimeout(markAppLoadingReady, 15000);
+      }
+    })();
+
+    // Service Worker 注册（已禁用 - 避免缓存错误）
+    // if ("serviceWorker" in navigator) {
+    //   window.addEventListener("load", () => {
+    //     navigator.serviceWorker
+    //       .register("sw.js")
+    //       .then((reg) => {
+    //         console.log("[App] SW registered:", reg);
+    //       })
+    //       .catch((err) => {
+    //         console.log("[App] SW registration failed:", err);
+    //       });
+    //   });
+    // }
+
+    // 全局屏幕方向锁定和全屏增强
+    (function () {
+      "use strict";
+
+      // 检测国内浏览器
+      function detectBrowser() {
+        const ua = navigator.userAgent.toLowerCase();
+        return {
+          isWeChat: ua.includes("micromessenger"),
+          isQQ: ua.includes("qq") && !ua.includes("mqqbrowser"),
+          isQQBrowser: ua.includes("mqqbrowser"),
+          isUC: ua.includes("ucbrowser"),
+          isMiui: ua.includes("miuibrowser"),
+          isVia: ua.includes("via"),
+          isBaidu: ua.includes("baiduboxapp"),
+          isOppo: ua.includes("oppobrowser"),
+          isVivo: ua.includes("vivobrowser"),
+          isHuawei:
+            ua.includes("huaweibrowser") || ua.includes("honorbrowser"),
+          isSogou: ua.includes("sogoumobilebrowser"),
+          isAndroid: /android/i.test(navigator.userAgent),
+        };
+      }
+
+      const browser = detectBrowser();
+      console.log("[App] Detected browser:", browser);
+
+      // 检查是否全屏
+      function isFullscreen() {
+        return !!(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement
+        );
+      }
+
+      // 修复黑屏问题: 全屏时移除可能导致冲突的transform
+      function fixBlackScreen() {
+        if (isFullscreen()) {
+          // 全屏时,移除body的transform,避免与浏览器全屏冲突
+          document.body.style.transform = "";
+          document.body.style.width = "100vw";
+          document.body.style.height = "100%";
+
+          // 确保#root也正确显示
+          const root = document.getElementById("root");
+          if (root) {
+            root.style.transform = "";
+            root.style.width = "100vw";
+            root.style.height = "100%";
+            root.style.visibility = "visible";
+            root.style.opacity = "1";
+          }
+
+          console.log("[App] Fixed black screen for fullscreen");
+        }
+      }
+
+      // 防止国内浏览器的橡皮筋滚动效果
+      if (browser.isWeChat || browser.isQQ) {
+        document.addEventListener(
+          "touchmove",
+          function (e) {
+            if (e.touches.length > 1) {
+              e.preventDefault(); // 防止多指缩放
+            }
+          },
+          { passive: false },
+        );
+
+        // 防止双击缩放
+        document.addEventListener(
+          "dblclick",
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+      }
+
+      // 国内浏览器特定的全屏处理
+      function handleDomesticBrowserFullscreen() {
+        // 微信浏览器: 尝试使用微信JSSDK (如果存在)
+        if (browser.isWeChat && window.WeixinJSBridge) {
+          console.log("[App] WeChat detected, WeixinJSBridge available");
+        }
+
+        // UC浏览器: 使用UC特有的API
+        if (browser.isUC && window.uc && window.uc.setFullScreen) {
+          try {
+            window.uc.setFullScreen(true);
+          } catch (e) {
+            console.log("[App] UC fullscreen API failed:", e);
+          }
+        }
+
+        // QQ浏览器: 使用QQ特有的API
+        if (browser.isQQBrowser && window.qq && window.qq.setFullScreen) {
+          try {
+            window.qq.setFullScreen(true);
+          } catch (e) {
+            console.log("[App] QQ Browser fullscreen API failed:", e);
+          }
+        }
+      }
+
+      // 增强的方向锁定函数 - 支持国内浏览器
+      function lockOrientationEnhanced() {
+        return new Promise((resolve, reject) => {
+          console.log("[App] Attempting to lock orientation...");
+
+          // 方法1: 标准 Screen Orientation API
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation
+              .lock("portrait-primary")
+              .then(() => {
+                console.log("[App] ✓ Orientation locked via standard API");
+                resolve("standard");
+              })
+              .catch((err) => {
+                console.log(
+                  "[App] Standard API failed, trying alternatives...",
+                  err,
+                );
+                // 继续尝试其他方法
+                tryAlternativeLocks().then(resolve).catch(reject);
+              });
+            return;
+          }
+
+          // 直接尝试替代方案
+          tryAlternativeLocks().then(resolve).catch(reject);
+        });
+      }
+
+      // 尝试替代的方向锁定方法
+      function tryAlternativeLocks() {
+        return new Promise((resolve, reject) => {
+          let tried = 0;
+
+          // 方法2: 老的 screen.lockOrientation
+          if (screen.lockOrientation) {
+            try {
+              screen.lockOrientation("portrait-primary");
+              console.log(
+                "[App] ✓ Orientation locked via legacy lockOrientation",
+              );
+              resolve("legacy");
+              return;
+            } catch (e) {
+              tried++;
+            }
+          }
+
+          // 方法3: X5内核 (QQ/微信)
+          if (
+            window.screen &&
+            window.screen.orientation &&
+            window.screen.orientation.lock
+          ) {
+            try {
+              const maybePromise = window.screen.orientation.lock("portrait");
+              if (maybePromise && typeof maybePromise.then === "function") {
+                maybePromise
+                  .then(() => {
+                    console.log("[App] ✓ Orientation locked via X5 kernel");
+                    resolve("x5");
+                  })
+                  .catch((err) => {
+                    console.log("[App] X5 orientation lock unavailable:", err);
+                    resolve("css");
+                  });
+                return;
+              }
+              console.log("[App] ✓ Orientation locked via X5 kernel");
+              resolve("x5");
+              return;
+            } catch (e) {
+              tried++;
+            }
+          }
+
+          // 方法4: CSS 强制旋转 (备用方案)
+          if (tried === 0) {
+            console.log(
+              "[App] No orientation lock API available, using CSS fallback",
+            );
+            resolve("css");
+          } else {
+            reject(new Error("All orientation lock methods failed"));
+          }
+        });
+      }
+
+      // 监听屏幕方向变化
+      window.addEventListener("orientationchange", function () {
+        console.log(
+          "[App] Orientation changed to:",
+          screen.orientation ? screen.orientation.type : "unknown",
+        );
+
+        // 如果检测到横屏,尝试锁回竖屏
+        if (
+          screen.orientation &&
+          screen.orientation.type.includes("landscape")
+        ) {
+          console.log(
+            "[App] Detected landscape orientation, attempting to lock to portrait",
+          );
+          lockOrientationEnhanced().catch((err) => {
+            console.log("[App] Auto-orientation lock failed:", err);
+          });
+        }
+      });
+
+      // 全屏变化时重新锁定方向
+      if (document.fullscreenEnabled) {
+        document.addEventListener("fullscreenchange", function () {
+          if (document.fullscreenElement) {
+            console.log("[App] Fullscreen entered, locking orientation");
+            lockOrientationEnhanced().catch((err) => {
+              console.log(
+                "[App] Orientation lock on fullscreen failed:",
+                err,
+              );
+            });
+
+            // 调用国内浏览器的特定全屏处理
+            handleDomesticBrowserFullscreen();
+          }
+        });
+      }
+
+      // 页面加载时锁定竖屏
+      window.addEventListener("load", function () {
+        console.log("[App] Page loaded, initializing orientation lock...");
+
+        // 延迟一点,确保页面完全加载
+        setTimeout(() => {
+          lockOrientationEnhanced()
+            .then((method) => {
+              console.log(
+                "[App] Initial orientation lock successful via:",
+                method,
+              );
+            })
+            .catch((err) => {
+              console.log("[App] Initial orientation lock failed:", err);
+              console.log(
+                "[App] CSS fallback will handle landscape orientation",
+              );
+            });
+
+          // 检测是否在PWA模式下运行
+          const isPWA =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true;
+
+          if (isPWA) {
+            console.log("[App] Running in PWA mode");
+            document.documentElement.classList.add("is-standalone-pwa");
+
+            // iOS PWA: 确保正确的viewport
+            if (browser.isIOS) {
+              document.documentElement.classList.add("is-ios-standalone-pwa");
+              const metaViewport = document.querySelector(
+                'meta[name="viewport"]',
+              );
+              if (metaViewport) {
+                metaViewport.setAttribute(
+                  "content",
+                  "width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no",
+                );
+              }
+
+              function fixIOSPWADisplay() {
+                window.scrollTo(0, 0);
+              }
+
+              fixIOSPWADisplay();
+              window.addEventListener("resize", fixIOSPWADisplay);
+              window.addEventListener("orientationchange", fixIOSPWADisplay);
+            }
+
+            // Android PWA: 优化全屏和输入框
+            if (browser.isAndroid) {
+              console.log(
+                "[App] Android PWA detected, optimizing display and keyboard",
+              );
+
+              function fixAndroidPWADisplay() {
+                // 确保内容填充，交由 CSS 处理
+              }
+
+              fixAndroidPWADisplay();
+
+              let originalHeight = window.innerHeight;
+              let keyboardOpen = false;
+
+              function checkKeyboard() {
+                const currentHeight = window.innerHeight;
+                const heightDiff = originalHeight - currentHeight;
+
+                if (heightDiff > 150) {
+                  if (!keyboardOpen) {
+                    console.log("[App] Android keyboard opened");
+                    keyboardOpen = true;
+                    document.body.classList.add("keyboard-open");
+
+                    const activeElement = document.activeElement;
+                    if (
+                      activeElement &&
+                      (activeElement.tagName === "INPUT" ||
+                        activeElement.tagName === "TEXTAREA" ||
+                        activeElement.isContentEditable)
+                    ) {
+                      activeElement.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center",
+                      });
+                    }
+                  }
+                } else if (keyboardOpen) {
+                  console.log("[App] Android keyboard closed");
+                  keyboardOpen = false;
+                  document.body.classList.remove("keyboard-open");
+                }
+              }
+
+              window.addEventListener("resize", () => {
+                checkKeyboard();
+                fixAndroidPWADisplay();
+              });
+
+              if (window.visualViewport) {
+                window.visualViewport.addEventListener("resize", () => {
+                  console.log(
+                    "[App] Visual viewport resized:",
+                    window.visualViewport.height,
+                  );
+                  checkKeyboard();
+                });
+
+                window.visualViewport.addEventListener("scroll", () => {
+                  if (keyboardOpen) {
+                    window.scrollTo(0, 0);
+                  }
+                });
+              }
+
+              document.addEventListener(
+                "focusin",
+                (e) => {
+                  const target = e.target;
+                  if (
+                    target.tagName === "INPUT" ||
+                    target.tagName === "TEXTAREA" ||
+                    target.isContentEditable
+                  ) {
+                    console.log("[App] Input focused");
+
+                    setTimeout(() => {
+                      target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center",
+                      });
+                    }, 300);
+                  }
+                },
+                true,
+              );
+            }
+          }
+
+        }, 500);
+      });
+
+      // 增强的全屏API - 支持国内浏览器
+      window.requestFullscreenEnhanced = function () {
+        const docEl = document.documentElement;
+
+        // UC浏览器使用特有的API
+        if (browser.isUC && window.uc && window.uc.enterFullScreen) {
+          try {
+            window.uc.enterFullScreen();
+            return Promise.resolve("uc");
+          } catch (e) {
+            console.log(
+              "[App] UC fullscreen API failed, falling back to standard",
+            );
+          }
+        }
+
+        // QQ浏览器使用特有的API
+        if (browser.isQQBrowser && window.qq && window.qq.enterFullScreen) {
+          try {
+            window.qq.enterFullScreen();
+            return Promise.resolve("qq");
+          } catch (e) {
+            console.log(
+              "[App] QQ Browser fullscreen API failed, falling back to standard",
+            );
+          }
+        }
+
+        // 标准全屏API
+        const requestFS =
+          docEl.requestFullscreen ||
+          docEl.webkitRequestFullscreen ||
+          docEl.mozRequestFullScreen ||
+          docEl.msRequestFullscreen;
+
+        if (!requestFS) {
+          return Promise.reject(new Error("Fullscreen API not supported"));
+        }
+
+        return requestFS
+          .call(docEl)
+          .then(() => {
+            console.log("[App] Fullscreen entered via standard API");
+
+            // 立即修复黑屏
+            fixBlackScreen();
+
+            // 全屏后立即锁定竖屏
+            return lockOrientationEnhanced();
+          })
+          .catch((err) => {
+            console.log(
+              "[App] Standard fullscreen failed, trying alternatives...",
+            );
+
+            // 针对Via等浏览器的备选方案
+            if (browser.isVia || browser.isMiui) {
+              console.log(
+                "[App] Via/Miui browser detected, trying alternative fullscreen...",
+              );
+
+              // 尝试使用webkit前缀
+              if (docEl.webkitRequestFullscreen) {
+                return docEl
+                  .webkitRequestFullscreen()
+                  .then(() => {
+                    console.log("[App] Webkit fullscreen succeeded");
+                    fixBlackScreen();
+                    return lockOrientationEnhanced();
+                  })
+                  .catch((e) => {
+                    console.log("[App] Webkit fullscreen also failed:", e);
+                    throw e;
+                  });
+              }
+            }
+
+            throw err;
+          });
+      };
+
+      window.exitFullscreenEnhanced = function () {
+        const doc = document;
+
+        // UC浏览器
+        if (browser.isUC && window.uc && window.uc.exitFullScreen) {
+          try {
+            window.uc.exitFullScreen();
+            return Promise.resolve("uc");
+          } catch (e) {
+            console.log(
+              "[App] UC exit fullscreen API failed, falling back to standard",
+            );
+          }
+        }
+
+        // QQ浏览器
+        if (browser.isQQBrowser && window.qq && window.qq.exitFullScreen) {
+          try {
+            window.qq.exitFullScreen();
+            return Promise.resolve("qq");
+          } catch (e) {
+            console.log(
+              "[App] QQ Browser exit fullscreen API failed, falling back to standard",
+            );
+          }
+        }
+
+        // 标准API
+        const exitFS =
+          doc.exitFullscreen ||
+          doc.webkitExitFullscreen ||
+          doc.mozCancelFullScreen ||
+          doc.msExitFullscreen;
+
+        if (!exitFS) {
+          return Promise.reject(
+            new Error("Exit fullscreen API not supported"),
+          );
+        }
+
+        return exitFS.call(doc).then(() => {
+          console.log("[App] Fullscreen exited");
+        });
+      };
+
+      // 暴露浏览器检测信息到全局
+      window.__browserInfo = browser;
+
+      console.log("[App] Screen orientation and fullscreen enhancers loaded");
+      console.log("[App] Browser info:", browser);
+    })();
+  </script>
+</body>
+
+</html>
